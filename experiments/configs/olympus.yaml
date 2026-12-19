@@ -1,0 +1,17 @@
+# Sec. 5.2 - Olympus emulators of photodegradation of organic photovoltaic blends (Delta^3), minimized.
+# Requires the separate Olympus environment (see README).
+name: olympus
+dtype: float32
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: UpperConfidenceBound
+  ucb_beta: 2.0
+methods:
+  alpha_minus1_gabo: {kernel: matern, nu: 2.5}
+  alpha0_gabo: {kernel: matern, nu: 2.5}
+  sphere_eucl_bo: {kernel: matern, nu: 2.5}
+  boris: {kernel: matern, nu: 2.5}
+problems:
+  - {type: olympus, dataset: photo_pce10, model: NeuralNet, n_iter: 100}
+  - {type: olympus, dataset: photo_wf3, model: NeuralNet, n_iter: 100}

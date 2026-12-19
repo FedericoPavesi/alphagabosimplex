@@ -1,0 +1,22 @@
+# App. B - ablation on Griewank, Delta^5: Riemannian / Euclidean kernel x Riemannian / Euclidean acquisition
+# optimization, on the sphere (sphere map) and on the simplex (Table 3). Settings of the runs of the paper.
+# Table: python experiments/analysis/tables.py results/ablation --log
+name: ablation
+dtype: float32
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  # sphere
+  alpha0_gabo: {}                                                         # Riemannian kernel, Riemannian optimization
+  alpha0_gabo_euclidean_kernel: {method: alpha0_gabo, kernel_geometry: euclidean, orthant_constraints: false}
+  sphere_eucl_bo_riemannian_kernel: {method: sphere_eucl_bo, kernel_geometry: riemannian}
+  sphere_eucl_bo: {}                                                      # Euclidean kernel, Euclidean optimization
+  # simplex
+  alpha_minus1_gabo: {}                                                   # Riemannian kernel, Riemannian optimization
+  alpha_minus1_gabo_euclidean_kernel: {method: alpha_minus1_gabo, kernel_geometry: euclidean}
+  boris_riemannian_kernel: {method: boris, kernel_geometry: riemannian}
+  boris: {}                                                               # Euclidean kernel, Euclidean optimization
+problems:
+  - {type: benchmark, function: Griewank, dims: [5], n_iter: 100}

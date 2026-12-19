@@ -1,0 +1,16 @@
+# Sec. 5.1 - benchmark functions on the simplex (Fig. 3, Table 1)
+name: benchmarks
+dtype: float32
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  alpha_minus1_gabo: {}
+  alpha0_gabo: {}
+  sphere_eucl_bo: {}
+  boris: {}
+problems:
+  - {type: benchmark, function: Ackley, dims: [2, 5, 10], n_iter: 100, n_iter_by_dim: {10: 300}}
+  - {type: benchmark, function: Rosenbrock, dims: [2, 5, 10], n_iter: 100, n_iter_by_dim: {10: 300}}
+  - {type: benchmark, function: Griewank, dims: [2, 5, 10], n_iter: 100, n_iter_by_dim: {10: 300}}

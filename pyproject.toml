@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphagabo"
+version = "1.0.0"
+description = "alpha-GaBO: information-geometric Bayesian optimization over the probability simplex"
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "Federico Pavesi"},
+    {name = "Antonio Candelieri"},
+    {name = "Noémie Jaquier"},
+]
+requires-python = ">=3.10,<3.14"  # linear-operator 0.6 needs torch.jit.script, unavailable on Python 3.14
+dependencies = [
+    "numpy",
+    "scipy",
+    "torch>=2.0",
+    # botorch 0.7 API (fit_gpytorch_model, gen_candidates_scipy); versions used for the paper
+    "botorch==0.7.0",
+    "gpytorch==1.14",
+    "linear-operator==0.6",
+    "pymanopt==2.2.1",
+]
+
+[project.optional-dependencies]
+experiments = ["pyyaml", "matplotlib", "scikit-learn", "openml", "pandas"]
+robotics = ["mujoco>=3.4,<4"]
+test = ["pytest"]
+
+[project.urls]
+Paper = "https://proceedings.mlr.press/v337/pavesi26a.html"
+MaternGaBO = "https://github.com/NoemieJaquier/MaternGaBO"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

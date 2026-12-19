@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+results/
+experiments/robotics/rby1-sdk/
+experiments/olympus_env/.venv/
+MUJOCO_LOG.TXT
+experiments/concrete/concrete_oracle_retrained.pth
+*.log

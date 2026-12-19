@@ -1,0 +1,15 @@
+# Ackley on Delta^5 with the optimum on the border of the simplex
+# (barycenter of the face spanned by the first 3 vertices, [1/3, 1/3, 1/3, 0, 0, 0]).
+name: border
+dtype: float32
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  alpha_minus1_gabo: {}
+  alpha0_gabo: {}
+  sphere_eucl_bo: {}
+  boris: {}
+problems:
+  - {type: benchmark, function: Ackley, dims: [5], base: face, n_iter: 100}

@@ -1,0 +1,14 @@
+# Astral extension: optimum on a face of the simplex (barycenter of the face spanned by the first n//2 vertices).
+# alpha_{-1}-GaBO on the astral simplex (Riemannian gradient descent) vs Euclidean BO with projected gradient descent.
+name: astral
+dtype: float32
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  astral_alpha_minus1_gabo: {}
+  astral_eucl_bo: {}
+problems:
+  - {type: benchmark, function: Ackley, dims: [2, 5, 10], base: face, n_iter: 100}
+  - {type: benchmark, function: Rosenbrock, dims: [2, 5, 10], base: face, n_iter: 100}

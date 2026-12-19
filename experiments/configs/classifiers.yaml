@@ -1,0 +1,15 @@
+# Sec. 5.3 - mixture of 8 classifiers (Delta^7) on the OpenML wall-robot-navigation dataset;
+# the objective is the validation log-loss of the mixture (minimized).
+name: classifiers
+dtype: float64
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  alpha_minus1_gabo: {}
+  alpha0_gabo: {}
+  sphere_eucl_bo: {}
+  boris: {}
+problems:
+  - {type: classifiers, dataset: wall-robot-navigation, split_ratio: [0.6, 0.2, 0.2], n_iter: 100}

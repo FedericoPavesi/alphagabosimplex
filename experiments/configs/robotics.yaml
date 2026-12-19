@@ -1,0 +1,37 @@
+# Sec. 5.4 - RB-Y1 multi-task control: 10 RBF weight vectors on Delta^3 (product of 10 simplices), minimized.
+# Requires MuJoCo and the RB-Y1 model (experiments/robotics/get_rby1_model.sh).
+# Settings of the runs of the paper: 26 seeds (0-25) and projection of the SLSQP solutions back onto the domain
+# for the Euclidean baselines.
+name: robotics
+dtype: float64
+seeds: 0-25
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  alpha_minus1_gabo: {}
+  alpha0_gabo: {}
+  sphere_eucl_bo: {project_candidates: true}
+  boris: {project_candidates: true}
+problems:
+  - type: robotics
+    n_iter: 100
+    n_rbfs: 10
+    # model_path: /path/to/rby1-sdk/models/rby1a/mujoco/model.xml  (default: experiments/robotics/rby1-sdk/..., or $RBY1_MODEL_PATH)
+    KP_IK: 350.0
+    KD_JOINT_IK: 30.0
+    T_controller: 30.0
+    T_total: 35.0
+    sigma_rbf: 2.0
+    simulator_timestep: 0.008
+    repulsion_distance: 0.05
+    repulsion_eta: 3.0e-5
+    terminal_position_weight: 10.0
+    terminal_posture_weight: 1.0
+    LAMBDA_TERMINAL: 10.0
+    collision_time_weight: 10.0
+    collision_force_weight: 1.0
+    LAMBDA_INTEGRAL: 1.0e-3
+    attraction_weight: 1.0
+    torque_weight: 1.0e-3
+    posture_weight: 10.0

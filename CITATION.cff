@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "alpha-GaBO: information-geometric Bayesian optimization over the probability simplex"
+authors:
+  - family-names: Pavesi
+    given-names: Federico
+  - family-names: Candelieri
+    given-names: Antonio
+  - family-names: Jaquier
+    given-names: Noémie
+license: MIT
+repository-code: "https://github.com/FedericoPavesi/alphagabosimplex"
+preferred-citation:
+  type: conference-paper
+  title: "Information Theoretic Bayesian Optimization over the Probability Simplex"
+  authors:
+    - family-names: Pavesi
+      given-names: Federico
+    - family-names: Candelieri
+      given-names: Antonio
+    - family-names: Jaquier
+      given-names: Noémie
+  year: 2026
+  conference:
+    name: "42nd Conference on Uncertainty in Artificial Intelligence (UAI 2026)"
+  collection-title: "Proceedings of Machine Learning Research"
+  volume: 337
+  start: 5356
+  end: 5373
+  publisher:
+    name: "PMLR"
+  url: "https://proceedings.mlr.press/v337/pavesi26a.html"

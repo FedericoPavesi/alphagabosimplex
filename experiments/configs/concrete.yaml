@@ -1,0 +1,16 @@
+# Sec. 5.2 - concrete mixture design: 7 ingredient proportions (Delta^6) x curing age (rescaled to [0, 1])
+# The objective is the compressive strength predicted by the neural oracle (maximized).
+# All methods evaluate the oracle at the simplex point (proportions summing to one) and at the age in [0, 1].
+name: concrete
+dtype: float64
+seeds: 0-24
+bo:
+  n_init: 5
+  acquisition: ExpectedImprovement
+methods:
+  alpha_minus1_gabo: {}
+  alpha0_gabo: {}
+  sphere_eucl_bo: {}
+  boris: {}
+problems:
+  - {type: concrete, oracle: experiments/concrete/concrete_oracle.pth, n_iter: 100}
